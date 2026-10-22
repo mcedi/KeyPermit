@@ -46,6 +46,9 @@ public sealed class Key : AuditableEntity
     {
         Guard.Against.Default(customerId);
 
+        if (!IsActive)
+            throw new DomainException("Key is not available."); 
+
         if (IsSold)
             throw new DomainException("Key is already sold.");
 
