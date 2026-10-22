@@ -19,6 +19,9 @@ public sealed class Order : AuditableEntity
         CustomerId = Guard.Against.Default(customerId);
         Guard.Against.NullOrEmpty(keys);
 
+        if (keys.Any(key => !key.IsActive))
+            throw new DomainException("One or more keys are not available.");
+
         if (keys.DistinctBy(key => key.Id).Count() != keys.Count)
             throw new DomainException("Order contains duplicate keys.");
 
