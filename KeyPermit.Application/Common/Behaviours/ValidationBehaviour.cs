@@ -15,22 +15,14 @@ public sealed class ValidationBehaviour<TRequest, TResponse> : IPipelineBehavior
 
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
     {
-        if (!_validators.Any())
-            return await next();
+        foreach (var validator in _validators)
+        {
+            var result = await validator.ValidateAsync(request, cancellationToken);
 
-        var context = new ValidationContext<TRequest>(request);
+            if (!result.IsValid)
+                throw new ValidationException(result.Errors);
+        }
 
-        var results = await Task.WhenAll(
-            _validators.Select(v => v.ValidateAsync(context, cancellationToken)));
-
-        var failures = results
-            .SelectMany(r => r.Errors)
-            .Where(f => f is not null)
-            .ToList();
-
-        if (failures.Count != 0)
-            throw new ValidationException(failures);
-
-        return await next();
+        return await next(cancellationToken);
     }
 }
