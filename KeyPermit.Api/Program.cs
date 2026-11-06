@@ -1,3 +1,4 @@
+using Scalar.AspNetCore;
 using KeyPermit.Application;
 using KeyPermit.Infrastructure;
 
@@ -21,6 +22,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
