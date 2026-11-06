@@ -19,14 +19,15 @@ public sealed class CreateKeyCategoryCommandHandler : IRequestHandler<CreateKeyC
 
     public async Task<Guid> Handle(CreateKeyCategoryCommand request, CancellationToken cancellationToken)
     {
+        var name = request.Name.Trim();
         // Business rule: category name must be unique
         var exists = await _context.KeyCategories
-            .AnyAsync(c => c.Name == request.Name, cancellationToken);
+            .AnyAsync(c => c.Name == name, cancellationToken);
 
         if (exists)
-            throw new DomainException($"Category '{request.Name}' already exists.");
+            throw new DomainException($"Category '{name}' already exists.");
 
-        var category = new KeyCategory(request.Name);
+        var category = new KeyCategory(name);
 
         _context.KeyCategories.Add(category);
         await _context.SaveChangesAsync(cancellationToken);
