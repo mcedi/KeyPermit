@@ -4,7 +4,7 @@ POST {{KeyPermit.Api_HostAddress}}/api/key-categories
 Content-Type: application/json
 
 {
-  "name": "Antivirus"
+  "name": " Windows"
 }
 
 ###

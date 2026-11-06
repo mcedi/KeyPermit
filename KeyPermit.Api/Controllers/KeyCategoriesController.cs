@@ -18,6 +18,7 @@ public sealed class KeyCategoriesController : ControllerBase
     [HttpPost]
     [ProducesResponseType<Guid>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Create(CreateKeyCategoryCommand command, CancellationToken cancellationToken)
     {
         var id = await _sender.Send(command, cancellationToken);
