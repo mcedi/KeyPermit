@@ -2,6 +2,7 @@
 using KeyPermit.Domain.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using KeyPermit.Application.Common.Exceptions;  
 
 namespace KeyPermit.Api.ExceptionHandling;
 
@@ -20,6 +21,7 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
         {
             ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
             DomainException => (StatusCodes.Status409Conflict, "Conflict"),
+            NotFoundException => (StatusCodes.Status404NotFound, "Not found"),
             _ => (StatusCodes.Status500InternalServerError, "Server error")
         };
 
