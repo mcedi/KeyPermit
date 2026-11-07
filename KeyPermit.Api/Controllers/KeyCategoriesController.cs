@@ -1,4 +1,6 @@
-﻿using KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+﻿using KeyPermit.Application.KeyCategories;
+using KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+using KeyPermit.Application.KeyCategories.Queries.GetKeyCategories;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,5 +26,14 @@ public sealed class KeyCategoriesController : ControllerBase
         var id = await _sender.Send(command, cancellationToken);
 
         return Created($"/api/key-categories/{id}", id);
+    }
+
+    [HttpGet]
+    [ProducesResponseType<List<KeyCategoryDto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    {
+        var categories = await _sender.Send(new GetKeyCategoriesQuery(), cancellationToken);
+
+        return Ok(categories);
     }
 }
