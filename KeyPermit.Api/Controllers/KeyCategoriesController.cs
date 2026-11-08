@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyCategories;
 using KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+using KeyPermit.Application.KeyCategories.Commands.DeactivateKeyCategory;
 using KeyPermit.Application.KeyCategories.Commands.RenameKeyCategory;
 using KeyPermit.Application.KeyCategories.Queries.GetKeyCategories;
 using KeyPermit.Application.KeyCategories.Queries.GetKeyCategoryById;
@@ -57,6 +58,16 @@ public sealed class KeyCategoriesController : ControllerBase
     public async Task<IActionResult> Rename(Guid id, RenameKeyCategoryCommand command, CancellationToken cancellationToken)
     {
         await _sender.Send(command with { Id = id }, cancellationToken);
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Deactivate(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeactivateKeyCategoryCommand(id), cancellationToken);
 
         return NoContent();
     }
