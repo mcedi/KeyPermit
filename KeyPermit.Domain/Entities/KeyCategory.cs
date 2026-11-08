@@ -15,5 +15,6 @@ public sealed class KeyCategory : AuditableEntity
     public void Rename(string name)
     {
         Name = Guard.Against.NullOrWhiteSpace(name).Trim();
+        MarkAsUpdated();
     }
 }

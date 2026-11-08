@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyCategories;
 using KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+using KeyPermit.Application.KeyCategories.Commands.RenameKeyCategory;
 using KeyPermit.Application.KeyCategories.Queries.GetKeyCategories;
 using KeyPermit.Application.KeyCategories.Queries.GetKeyCategoryById;
 using MediatR;
@@ -46,5 +47,17 @@ public sealed class KeyCategoriesController : ControllerBase
         var category = await _sender.Send(new GetKeyCategoryByIdQuery(id), cancellationToken);
 
         return Ok(category);
+    }
+
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Rename(Guid id, RenameKeyCategoryCommand command, CancellationToken cancellationToken)
+    {
+        await _sender.Send(command with { Id = id }, cancellationToken);
+
+        return NoContent();
     }
 }

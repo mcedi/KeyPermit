@@ -7,6 +7,17 @@ public abstract class AuditableEntity
     public DateTime? UpdatedAt { get; private set; }
     public bool IsActive { get; private set; } = true;
 
-    public void Activate() => IsActive = true;
-    public void Deactivate() => IsActive = false;
+    public void Activate()
+    {
+        IsActive = true;
+        MarkAsUpdated();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkAsUpdated();
+    }
+
+    protected void MarkAsUpdated() => UpdatedAt = DateTime.UtcNow;
 }
