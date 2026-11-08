@@ -9,11 +9,12 @@ public sealed class KeyCategory : AuditableEntity
     private KeyCategory() { } // required by EF Core
     public KeyCategory(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
     }
 
     public void Rename(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
+        MarkAsUpdated();
     }
 }

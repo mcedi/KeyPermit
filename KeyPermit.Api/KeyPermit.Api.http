@@ -1,6 +1,10 @@
 @KeyPermit.Api_HostAddress = http://localhost:5097
 
-GET {{KeyPermit.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{KeyPermit.Api_HostAddress}}/api/key-categories
+Content-Type: application/json
+
+{
+  "name": "Microsoft Office"
+}
 
 ###
