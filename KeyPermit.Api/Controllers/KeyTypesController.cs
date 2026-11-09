@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyTypes;
 using KeyPermit.Application.KeyTypes.Commands.CreateKeyType;
+using KeyPermit.Application.KeyTypes.Queries.GetKeyTypeById;
 using KeyPermit.Application.KeyTypes.Queries.GetKeyTypes;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -35,5 +36,15 @@ public sealed class KeyTypesController : ControllerBase
         var keyTypes = await _sender.Send(new GetKeyTypesQuery(), cancellationToken);
 
         return Ok(keyTypes);
+    }
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType<KeyTypeDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var keyType = await _sender.Send(new GetKeyTypeByIdQuery(id), cancellationToken);
+
+        return Ok(keyType);
     }
 }
