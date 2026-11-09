@@ -9,6 +9,7 @@ public sealed class AppDbContext : DbContext, IApplicationDbContext
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
     public DbSet<KeyCategory> KeyCategories => Set<KeyCategory>();
+    public DbSet<KeyType> KeyTypes => Set<KeyType>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

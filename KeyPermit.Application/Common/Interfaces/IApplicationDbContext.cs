@@ -6,6 +6,7 @@ namespace KeyPermit.Application.Common.Interfaces;
 public interface IApplicationDbContext
 {
     DbSet<KeyCategory> KeyCategories { get; }
+    DbSet<KeyType> KeyTypes { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
