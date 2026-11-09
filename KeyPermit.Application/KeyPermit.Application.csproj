@@ -16,4 +16,8 @@
     <ProjectReference Include="..\KeyPermit.Domain\KeyPermit.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="KeyTypes\Queries\" />
+  </ItemGroup>
+
 </Project>
