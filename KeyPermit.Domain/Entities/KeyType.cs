@@ -9,11 +9,12 @@ public sealed class KeyType : AuditableEntity
     private KeyType() { } // required by EF Core
     public KeyType(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
     }
 
     public void Rename(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
+        MarkAsUpdated();
     }
 }
