@@ -49,6 +49,34 @@ namespace KeyPermit.Infrastructure.Persistence.Migrations
 
                     b.ToTable("KeyCategories", (string)null);
                 });
+
+            modelBuilder.Entity("KeyPermit.Domain.Entities.KeyType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("KeyTypes", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
