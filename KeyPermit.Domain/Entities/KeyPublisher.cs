@@ -9,11 +9,12 @@ public sealed class KeyPublisher : AuditableEntity
     private KeyPublisher() { } // required by EF Core
     public KeyPublisher(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
     }
 
     public void Rename(string name)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
+        MarkAsUpdated();
     }
 }
