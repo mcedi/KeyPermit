@@ -1,6 +1,7 @@
 ﻿using KeyPermit.Application.KeyPublishers;
 using KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
 using KeyPermit.Application.KeyPublishers.Commands.RenameKeyPublisher;
+using KeyPermit.Application.KeyPublishers.Commands.DeactivateKeyPublisher;
 using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublisherById;
 using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublishers;
 using MediatR;
@@ -57,6 +58,16 @@ public sealed class KeyPublishersController : ControllerBase
     public async Task<IActionResult> Rename(Guid id, RenameKeyPublisherCommand command, CancellationToken cancellationToken)
     {
         await _sender.Send(command with { Id = id }, cancellationToken);
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Deactivate(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeactivateKeyPublisherCommand(id), cancellationToken);
 
         return NoContent();
     }
