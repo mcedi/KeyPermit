@@ -10,14 +10,14 @@ public sealed class KeyPublisherConfiguration : IEntityTypeConfiguration<KeyPubl
     {
         builder.ToTable("KeyPublishers");
 
-        builder.HasKey(c => c.Id);
+        builder.HasKey(p => p.Id);
 
-        builder.Property(c => c.Name)
+        builder.Property(p => p.Name)
             .IsRequired()
             .HasMaxLength(100);
 
         // Prevents duplicates even when two requests run at the same time
-        builder.HasIndex(c => c.Name)
+        builder.HasIndex(p => p.Name)
             .IsUnique();
     }
 }

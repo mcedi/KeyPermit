@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyPublishers;
 using KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
+using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublisherById;
 using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublishers;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -35,5 +36,15 @@ public sealed class KeyPublishersController : ControllerBase
         var publishers = await _sender.Send(new GetKeyPublishersQuery(), cancellationToken);
 
         return Ok(publishers);
+    }
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType<KeyPublisherDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var keyPublisher = await _sender.Send(new GetKeyPublisherByIdQuery(id), cancellationToken);
+
+        return Ok(keyPublisher);
     }
 }
