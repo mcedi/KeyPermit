@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyTypes;
 using KeyPermit.Application.KeyTypes.Commands.CreateKeyType;
+using KeyPermit.Application.KeyTypes.Commands.DeactivateKeyType;
 using KeyPermit.Application.KeyTypes.Commands.RenameKeyType;
 using KeyPermit.Application.KeyTypes.Queries.GetKeyTypeById;
 using KeyPermit.Application.KeyTypes.Queries.GetKeyTypes;
@@ -57,6 +58,16 @@ public sealed class KeyTypesController : ControllerBase
     public async Task<IActionResult> Rename(Guid id, RenameKeyTypeCommand command, CancellationToken cancellationToken)
     {
         await _sender.Send(command with { Id = id }, cancellationToken);
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Deactivate(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeactivateKeyTypeCommand(id), cancellationToken);
 
         return NoContent();
     }
