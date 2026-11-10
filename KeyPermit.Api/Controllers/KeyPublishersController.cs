@@ -1,4 +1,6 @@
-﻿using KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
+﻿using KeyPermit.Application.KeyPublishers;
+using KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
+using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublishers;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,5 +26,14 @@ public sealed class KeyPublishersController : ControllerBase
         var id = await _sender.Send(command, cancellationToken);
 
         return Created($"/api/key-publishers/{id}", id);
+    }
+
+    [HttpGet]
+    [ProducesResponseType<List<KeyPublisherDto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    {
+        var publishers = await _sender.Send(new GetKeyPublishersQuery(), cancellationToken);
+
+        return Ok(publishers);
     }
 }
