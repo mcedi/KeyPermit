@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.KeyTypes;
 using KeyPermit.Application.KeyTypes.Commands.CreateKeyType;
+using KeyPermit.Application.KeyTypes.Commands.RenameKeyType;
 using KeyPermit.Application.KeyTypes.Queries.GetKeyTypeById;
 using KeyPermit.Application.KeyTypes.Queries.GetKeyTypes;
 using MediatR;
@@ -47,4 +48,17 @@ public sealed class KeyTypesController : ControllerBase
 
         return Ok(keyType);
     }
+
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Rename(Guid id, RenameKeyTypeCommand command, CancellationToken cancellationToken)
+    {
+        await _sender.Send(command with { Id = id }, cancellationToken);
+
+        return NoContent();
+    }
+
 }
