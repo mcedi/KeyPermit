@@ -10,6 +10,7 @@ public sealed class AppDbContext : DbContext, IApplicationDbContext
 
     public DbSet<KeyCategory> KeyCategories => Set<KeyCategory>();
     public DbSet<KeyType> KeyTypes => Set<KeyType>();
+    public DbSet<KeyPublisher> KeyPublishers => Set<KeyPublisher>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
