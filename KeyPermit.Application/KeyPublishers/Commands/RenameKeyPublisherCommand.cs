@@ -4,7 +4,7 @@ using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyPublishers.Commands.RenameKeyPublisher;
+namespace KeyPermit.Application.KeyPublishers.Commands;
 
 public record RenameKeyPublisherCommand(Guid Id, string Name) : IRequest;
 

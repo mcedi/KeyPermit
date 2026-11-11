@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyPublishers.Commands.RenameKeyPublisher;
+namespace KeyPermit.Application.KeyPublishers.Commands;
 
 public sealed class RenameKeyPublisherCommandValidator : AbstractValidator<RenameKeyPublisherCommand>
 {

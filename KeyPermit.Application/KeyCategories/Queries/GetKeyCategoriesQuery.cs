@@ -2,7 +2,7 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyCategories.Queries.GetKeyCategories;
+namespace KeyPermit.Application.KeyCategories.Queries;
 
 public record GetKeyCategoriesQuery : IRequest<List<KeyCategoryDto>>;
 

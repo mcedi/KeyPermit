@@ -1,9 +1,8 @@
 ﻿using KeyPermit.Application.Common.Interfaces;
-using KeyPermit.Application.KeyTypes;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyTypes.Queries.GetKeyTypes;
+namespace KeyPermit.Application.KeyTypes.Queries;
 
 public record GetKeyTypesQuery : IRequest<List<KeyTypeDto>>;
 

@@ -3,7 +3,7 @@ using KeyPermit.Application.Common.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyTypes.Queries.GetKeyTypeById;
+namespace KeyPermit.Application.KeyTypes.Queries;
 
 public record GetKeyTypeByIdQuery(Guid Id) : IRequest<KeyTypeDto>;
 

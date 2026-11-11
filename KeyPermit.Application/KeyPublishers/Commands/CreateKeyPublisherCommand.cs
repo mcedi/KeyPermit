@@ -4,7 +4,7 @@ using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
+namespace KeyPermit.Application.KeyPublishers.Commands;
 
 public record CreateKeyPublisherCommand(string Name) : IRequest<Guid>;
 

@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
+namespace KeyPermit.Application.KeyPublishers.Commands;
 
 public sealed class CreateKeyPublisherCommandValidator : AbstractValidator<CreateKeyPublisherCommand>
 {

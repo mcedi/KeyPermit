@@ -1,9 +1,6 @@
 ﻿using KeyPermit.Application.KeyTypes;
-using KeyPermit.Application.KeyTypes.Commands.CreateKeyType;
-using KeyPermit.Application.KeyTypes.Commands.DeactivateKeyType;
-using KeyPermit.Application.KeyTypes.Commands.RenameKeyType;
-using KeyPermit.Application.KeyTypes.Queries.GetKeyTypeById;
-using KeyPermit.Application.KeyTypes.Queries.GetKeyTypes;
+using KeyPermit.Application.KeyTypes.Commands;
+using KeyPermit.Application.KeyTypes.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

@@ -4,7 +4,7 @@ using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+namespace KeyPermit.Application.KeyCategories.Commands;
 
 public record CreateKeyCategoryCommand(string Name) : IRequest<Guid>;
 

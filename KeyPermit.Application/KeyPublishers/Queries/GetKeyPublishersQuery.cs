@@ -2,7 +2,7 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyPublishers.Queries.GetKeyPublishers;
+namespace KeyPermit.Application.KeyPublishers.Queries;
 
 public record GetKeyPublishersQuery : IRequest<List<KeyPublisherDto>>;
 

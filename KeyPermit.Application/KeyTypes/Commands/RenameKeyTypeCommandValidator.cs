@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyTypes.Commands.RenameKeyType;
+namespace KeyPermit.Application.KeyTypes.Commands;
 
 public sealed class RenameKeyTypeCommandValidator : AbstractValidator<RenameKeyTypeCommand>
 {
