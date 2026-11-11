@@ -4,7 +4,7 @@ using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyTypes.Commands.RenameKeyType;
+namespace KeyPermit.Application.KeyTypes.Commands;
 
 public record RenameKeyTypeCommand(Guid Id, string Name) : IRequest;
 

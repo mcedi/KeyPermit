@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyCategories.Commands.RenameKeyCategory;
+namespace KeyPermit.Application.KeyCategories.Commands;
 
 public sealed class RenameKeyCategoryCommandValidator : AbstractValidator<RenameKeyCategoryCommand>
 {

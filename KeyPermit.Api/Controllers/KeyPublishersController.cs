@@ -1,9 +1,6 @@
 ﻿using KeyPermit.Application.KeyPublishers;
-using KeyPermit.Application.KeyPublishers.Commands.CreateKeyPublisher;
-using KeyPermit.Application.KeyPublishers.Commands.RenameKeyPublisher;
-using KeyPermit.Application.KeyPublishers.Commands.DeactivateKeyPublisher;
-using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublisherById;
-using KeyPermit.Application.KeyPublishers.Queries.GetKeyPublishers;
+using KeyPermit.Application.KeyPublishers.Commands;
+using KeyPermit.Application.KeyPublishers.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

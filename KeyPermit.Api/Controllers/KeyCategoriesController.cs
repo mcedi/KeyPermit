@@ -1,9 +1,6 @@
 ﻿using KeyPermit.Application.KeyCategories;
-using KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
-using KeyPermit.Application.KeyCategories.Commands.DeactivateKeyCategory;
-using KeyPermit.Application.KeyCategories.Commands.RenameKeyCategory;
-using KeyPermit.Application.KeyCategories.Queries.GetKeyCategories;
-using KeyPermit.Application.KeyCategories.Queries.GetKeyCategoryById;
+using KeyPermit.Application.KeyCategories.Commands;
+using KeyPermit.Application.KeyCategories.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

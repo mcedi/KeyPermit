@@ -3,7 +3,7 @@ using KeyPermit.Application.Common.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyTypes.Commands.DeactivateKeyType;
+namespace KeyPermit.Application.KeyTypes.Commands;
 
 public record DeactivateKeyTypeCommand(Guid Id) : IRequest;
 

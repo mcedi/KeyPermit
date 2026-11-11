@@ -4,7 +4,7 @@ using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyCategories.Commands.RenameKeyCategory;
+namespace KeyPermit.Application.KeyCategories.Commands;
 
 public record RenameKeyCategoryCommand(Guid Id, string Name) : IRequest;
 

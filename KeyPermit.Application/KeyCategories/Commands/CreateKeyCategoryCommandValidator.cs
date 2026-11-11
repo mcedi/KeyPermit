@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyCategories.Commands.CreateKeyCategory;
+namespace KeyPermit.Application.KeyCategories.Commands;
 
 public sealed class CreateKeyCategoryCommandValidator : AbstractValidator<CreateKeyCategoryCommand>
 {

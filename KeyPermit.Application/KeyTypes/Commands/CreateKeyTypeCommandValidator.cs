@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace KeyPermit.Application.KeyTypes.Commands.CreateKeyType;
+namespace KeyPermit.Application.KeyTypes.Commands;
 
 public sealed class CreateKeyTypeCommandValidator : AbstractValidator<CreateKeyTypeCommand>
 {

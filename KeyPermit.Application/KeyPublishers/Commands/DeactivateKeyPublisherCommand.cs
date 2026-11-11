@@ -3,7 +3,7 @@ using KeyPermit.Application.Common.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyPublishers.Commands.DeactivateKeyPublisher;
+namespace KeyPermit.Application.KeyPublishers.Commands;
 
 public record DeactivateKeyPublisherCommand(Guid Id) : IRequest;
 

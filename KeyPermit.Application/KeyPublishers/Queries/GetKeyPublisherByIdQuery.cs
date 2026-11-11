@@ -3,7 +3,7 @@ using KeyPermit.Application.Common.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace KeyPermit.Application.KeyPublishers.Queries.GetKeyPublisherById;
+namespace KeyPermit.Application.KeyPublishers.Queries;
 
 public record GetKeyPublisherByIdQuery(Guid Id) : IRequest<KeyPublisherDto>;
 
