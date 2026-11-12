@@ -1,6 +1,8 @@
 ﻿using KeyPermit.Application.Keys.Commands;
+using KeyPermit.Application.Keys.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using KeyPermit.Application.Keys;
 
 namespace KeyPermit.Api.Controllers;
 
@@ -26,4 +28,24 @@ public sealed class KeysController : ControllerBase
 
         return Created($"/api/keys/{id}", id);
     }
+
+    [HttpGet]
+    [ProducesResponseType<List<KeyDto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    {
+        var keys = await _sender.Send(new GetKeysQuery(), cancellationToken);
+
+        return Ok(keys);
+    }
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType<KeyDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var key = await _sender.Send(new GetKeyByIdQuery(id), cancellationToken);
+
+        return Ok(key);
+    }
+
 }
