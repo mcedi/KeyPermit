@@ -32,11 +32,11 @@ public sealed class Key : AuditableEntity
         Guid keyTypeId,
         Guid keyPublisherId)
     {
-        Name = Guard.Against.NullOrWhiteSpace(name);
+        Name = Guard.Against.NullOrWhiteSpace(name).Trim();
         Description = description;
         ImageUrl = imageUrl;
         Price = Guard.Against.NegativeOrZero(price);
-        ActivationCode = Guard.Against.NullOrWhiteSpace(activationCode);
+        ActivationCode = Guard.Against.NullOrWhiteSpace(activationCode).Trim();
         KeyCategoryId = Guard.Against.Default(keyCategoryId);
         KeyTypeId = Guard.Against.Default(keyTypeId);
         KeyPublisherId = Guard.Against.Default(keyPublisherId);
