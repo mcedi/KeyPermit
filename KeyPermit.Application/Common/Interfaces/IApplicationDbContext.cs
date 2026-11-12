@@ -8,6 +8,7 @@ public interface IApplicationDbContext
     DbSet<KeyCategory> KeyCategories { get; }
     DbSet<KeyType> KeyTypes { get; }
     DbSet<KeyPublisher> KeyPublishers { get; }
+    DbSet<Key> Keys { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
