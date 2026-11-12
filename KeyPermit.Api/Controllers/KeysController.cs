@@ -48,4 +48,14 @@ public sealed class KeysController : ControllerBase
         return Ok(key);
     }
 
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Deactivate(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeactivateKeyCommand(id), cancellationToken);
+
+        return NoContent();
+    }
+
 }
