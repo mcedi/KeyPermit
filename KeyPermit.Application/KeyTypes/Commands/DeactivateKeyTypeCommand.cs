@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.Common.Exceptions;
 using KeyPermit.Application.Common.Interfaces;
+using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,6 +24,13 @@ public sealed class DeactivateKeyTypeCommandHandler : IRequestHandler<Deactivate
 
         if (keyType is null)
             throw new NotFoundException($"Key type '{request.Id}' was not found.");
+
+        // Business rule: a key type with keys for sale cannot be deactivated
+        var hasAvailableKeys = await _context.Keys
+            .AnyAsync(k => k.KeyTypeId == request.Id && k.IsActive && k.OwnerId == null, cancellationToken);
+
+        if (hasAvailableKeys)
+            throw new DomainException($"Key type '{keyType.Name}' has keys for sale and cannot be deactivated.");
 
         keyType.Deactivate();
 
