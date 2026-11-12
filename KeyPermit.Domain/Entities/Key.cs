@@ -34,7 +34,7 @@ public sealed class Key : AuditableEntity
     {
         Name = Guard.Against.NullOrWhiteSpace(name).Trim();
         Description = description;
-        ImageUrl = imageUrl;
+        ImageUrl = imageUrl?.Trim();
         Price = Guard.Against.NegativeOrZero(price);
         ActivationCode = Guard.Against.NullOrWhiteSpace(activationCode).Trim();
         KeyCategoryId = Guard.Against.Default(keyCategoryId);
