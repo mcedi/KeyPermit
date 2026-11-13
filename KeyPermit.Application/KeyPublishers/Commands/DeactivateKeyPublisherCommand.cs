@@ -1,5 +1,6 @@
 ﻿using KeyPermit.Application.Common.Exceptions;
 using KeyPermit.Application.Common.Interfaces;
+using KeyPermit.Domain.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,6 +24,13 @@ public sealed class DeactivateKeyPublisherCommandHandler : IRequestHandler<Deact
 
         if (keyPublisher is null)
             throw new NotFoundException($"Key publisher '{request.Id}' was not found.");
+
+        // Business rule: a key publisher with keys for sale cannot be deactivated
+        var hasAvailableKeys = await _context.Keys
+            .AnyAsync(k => k.KeyPublisherId == request.Id && k.IsActive && k.OwnerId == null, cancellationToken);
+
+        if (hasAvailableKeys)
+            throw new DomainException($"Key publisher '{keyPublisher.Name}' has keys for sale and cannot be deactivated.");
 
         keyPublisher.Deactivate();
 

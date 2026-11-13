@@ -22,6 +22,74 @@ namespace KeyPermit.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("KeyPermit.Domain.Entities.Key", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ActivationCode")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("KeyCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("KeyPublisherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("KeyTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivationCode")
+                        .IsUnique();
+
+                    b.HasIndex("KeyCategoryId");
+
+                    b.HasIndex("KeyPublisherId");
+
+                    b.HasIndex("KeyTypeId");
+
+                    b.ToTable("Keys", (string)null);
+                });
+
             modelBuilder.Entity("KeyPermit.Domain.Entities.KeyCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -104,6 +172,33 @@ namespace KeyPermit.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("KeyTypes", (string)null);
+                });
+
+            modelBuilder.Entity("KeyPermit.Domain.Entities.Key", b =>
+                {
+                    b.HasOne("KeyPermit.Domain.Entities.KeyCategory", "KeyCategory")
+                        .WithMany()
+                        .HasForeignKey("KeyCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KeyPermit.Domain.Entities.KeyPublisher", "KeyPublisher")
+                        .WithMany()
+                        .HasForeignKey("KeyPublisherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KeyPermit.Domain.Entities.KeyType", "KeyType")
+                        .WithMany()
+                        .HasForeignKey("KeyTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("KeyCategory");
+
+                    b.Navigation("KeyPublisher");
+
+                    b.Navigation("KeyType");
                 });
 #pragma warning restore 612, 618
         }
