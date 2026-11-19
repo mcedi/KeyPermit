@@ -1,13 +1,16 @@
 ﻿using KeyPermit.Application.Common.Interfaces;
 using KeyPermit.Domain.Entities;
+using KeyPermit.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace KeyPermit.Infrastructure.Persistence;
 
-public sealed class AppDbContext : DbContext, IApplicationDbContext
+public sealed class AppDbContext
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>, IApplicationDbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-
     public DbSet<KeyCategory> KeyCategories => Set<KeyCategory>();
     public DbSet<KeyType> KeyTypes => Set<KeyType>();
     public DbSet<KeyPublisher> KeyPublishers => Set<KeyPublisher>();
@@ -15,7 +18,7 @@ public sealed class AppDbContext : DbContext, IApplicationDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
