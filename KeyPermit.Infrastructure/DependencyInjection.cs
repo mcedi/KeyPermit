@@ -2,6 +2,7 @@
 using KeyPermit.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using KeyPermit.Infrastructure.Identity;
 
 namespace KeyPermit.Infrastructure;
 
@@ -15,6 +16,8 @@ public static class DependencyInjection
         // Handlers ask for IApplicationDbContext and get AppDbContext
         services.AddScoped<IApplicationDbContext>(provider =>
             provider.GetRequiredService<AppDbContext>());
+
+        services.AddScoped<ITokenService, TokenService>();
 
         return services;
     }
