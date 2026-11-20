@@ -1,4 +1,6 @@
-﻿using KeyPermit.Application.KeyCategories;
+﻿using KeyPermit.Application.Common;
+using Microsoft.AspNetCore.Authorization;
+using KeyPermit.Application.KeyCategories;
 using KeyPermit.Application.KeyCategories.Commands;
 using KeyPermit.Application.KeyCategories.Queries;
 using MediatR;
@@ -7,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace KeyPermit.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = Roles.Admin)]
 [Route("api/key-categories")]
 public sealed class KeyCategoriesController : ControllerBase
 {
@@ -29,6 +32,7 @@ public sealed class KeyCategoriesController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType<List<KeyCategoryDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
@@ -38,6 +42,7 @@ public sealed class KeyCategoriesController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [ProducesResponseType<KeyCategoryDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
