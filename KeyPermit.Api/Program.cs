@@ -52,6 +52,12 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
+// Create roles and the first admin on app startup (if they don't exist)
+using (var scope = app.Services.CreateScope())
+{
+    await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+}
+
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
