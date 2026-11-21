@@ -53,5 +53,6 @@ public sealed class Key : AuditableEntity
             throw new DomainException("Key is already sold.");
 
         OwnerId = customerId;
+        MarkAsUpdated();
     }
 }
