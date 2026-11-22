@@ -15,6 +15,7 @@ public sealed class AppDbContext
     public DbSet<KeyType> KeyTypes => Set<KeyType>();
     public DbSet<KeyPublisher> KeyPublishers => Set<KeyPublisher>();
     public DbSet<Key> Keys => Set<Key>();
+    public DbSet<Order> Orders => Set<Order>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

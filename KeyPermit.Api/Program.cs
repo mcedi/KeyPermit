@@ -1,11 +1,13 @@
-using System.Text;
 using KeyPermit.Api.ExceptionHandling;
+using KeyPermit.Api.Services;
 using KeyPermit.Application;
+using KeyPermit.Application.Common.Interfaces;
 using KeyPermit.Infrastructure;
 using KeyPermit.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,9 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(connectionString);
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 // JWT settings from appsettings.json + user-secrets
 var jwtSection = builder.Configuration.GetSection(JwtSettings.SectionName);

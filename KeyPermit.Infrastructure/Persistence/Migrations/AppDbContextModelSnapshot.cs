@@ -174,6 +174,35 @@ namespace KeyPermit.Infrastructure.Persistence.Migrations
                     b.ToTable("KeyTypes", (string)null);
                 });
 
+            modelBuilder.Entity("KeyPermit.Domain.Entities.Order", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("Orders", (string)null);
+                });
+
             modelBuilder.Entity("KeyPermit.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -396,6 +425,46 @@ namespace KeyPermit.Infrastructure.Persistence.Migrations
                     b.Navigation("KeyPublisher");
 
                     b.Navigation("KeyType");
+                });
+
+            modelBuilder.Entity("KeyPermit.Domain.Entities.Order", b =>
+                {
+                    b.HasOne("KeyPermit.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsMany("KeyPermit.Domain.Entities.OrderItem", "Items", b1 =>
+                        {
+                            b1.Property<Guid>("OrderId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<Guid>("KeyId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<decimal>("Price")
+                                .HasPrecision(18, 2)
+                                .HasColumnType("decimal(18,2)");
+
+                            b1.HasKey("OrderId", "KeyId");
+
+                            b1.HasIndex("KeyId")
+                                .IsUnique();
+
+                            b1.ToTable("OrderItems", (string)null);
+
+                            b1.HasOne("KeyPermit.Domain.Entities.Key", null)
+                                .WithMany()
+                                .HasForeignKey("KeyId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
+
+                            b1.WithOwner()
+                                .HasForeignKey("OrderId");
+                        });
+
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
