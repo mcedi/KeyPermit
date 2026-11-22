@@ -32,7 +32,7 @@ public sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
             items.Property(i => i.Price)
                 .HasPrecision(18, 2);
 
-            items.HasOne<Key>()
+            items.HasOne(i => i.Key)
                 .WithMany()
                 .HasForeignKey(i => i.KeyId)
                 .OnDelete(DeleteBehavior.Restrict);

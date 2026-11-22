@@ -6,6 +6,7 @@ public sealed class OrderItem
 {
     public Guid KeyId { get; private set; }
     public decimal Price { get; private set; }
+    public Key Key { get; private set; } = null!;
 
     private OrderItem() { } // required by EF Core
 
