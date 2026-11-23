@@ -18,8 +18,10 @@ public sealed class GetKeyByIdQueryHandler : IRequestHandler<GetKeyByIdQuery, Ke
 
     public async Task<KeyDto> Handle(GetKeyByIdQuery request, CancellationToken cancellationToken)
     {
+        // Sold or inactive keys are not visible in the shop
         var key = await _context.Keys
-            .Where(k => k.Id == request.Id)
+            .AsNoTracking()
+            .Where(k => k.Id == request.Id && k.IsActive && k.OwnerId == null)
             .Select(k => new KeyDto(
                 k.Id,
                 k.Name,
@@ -28,9 +30,7 @@ public sealed class GetKeyByIdQueryHandler : IRequestHandler<GetKeyByIdQuery, Ke
                 k.Price,
                 k.KeyCategory.Name,
                 k.KeyType.Name,
-                k.KeyPublisher.Name,
-                k.OwnerId != null,
-                k.IsActive))
+                k.KeyPublisher.Name))
             .FirstOrDefaultAsync(cancellationToken);
 
         if (key is null)

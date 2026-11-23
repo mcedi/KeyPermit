@@ -24,7 +24,7 @@ public sealed class GetKeyCategoryByIdQueryHandler : IRequestHandler<GetKeyCateg
             .FirstOrDefaultAsync(cancellationToken);
 
         if (category is null)
-            throw new NotFoundException($"Category '{request.Id}' was not found.");
+            throw new NotFoundException($"Key category '{request.Id}' was not found.");
 
         return category;
     }

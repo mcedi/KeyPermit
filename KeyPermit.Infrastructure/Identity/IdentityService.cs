@@ -25,7 +25,10 @@ public sealed class IdentityService : IIdentityService
 
         if (!result.Succeeded)
             throw new ValidationException(result.Errors
-                .Select(e => new ValidationFailure(e.Code, e.Description)));
+                .Where(e => e.Code != "DuplicateUserName")
+                .Select(e => new ValidationFailure(
+                    e.Code.StartsWith("Password") ? "Password" : "Email",
+                    e.Description)));
 
         // Every new user is a Customer; admins are created only by seed
         await _userManager.AddToRoleAsync(user, Roles.Customer);

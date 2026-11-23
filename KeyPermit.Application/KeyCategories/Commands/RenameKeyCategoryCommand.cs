@@ -23,7 +23,7 @@ public sealed class RenameKeyCategoryCommandHandler : IRequestHandler<RenameKeyC
             .FirstOrDefaultAsync(c => c.Id == request.Id, cancellationToken);
 
         if (category is null)
-            throw new NotFoundException($"Category '{request.Id}' was not found.");
+            throw new NotFoundException($"Key category '{request.Id}' was not found.");
 
         var name = request.Name.Trim();
 
@@ -32,7 +32,7 @@ public sealed class RenameKeyCategoryCommandHandler : IRequestHandler<RenameKeyC
             .AnyAsync(c => c.Name == name && c.Id != request.Id, cancellationToken);
 
         if (exists)
-            throw new DomainException($"Category '{name}' already exists.");
+            throw new DomainException($"Key category '{name}' already exists.");
 
         category.Rename(name);
         await _context.SaveChangesAsync(cancellationToken);
