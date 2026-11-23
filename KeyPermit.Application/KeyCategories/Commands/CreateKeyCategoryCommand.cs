@@ -25,7 +25,7 @@ public sealed class CreateKeyCategoryCommandHandler : IRequestHandler<CreateKeyC
             .AnyAsync(c => c.Name == name, cancellationToken);
 
         if (exists)
-            throw new DomainException($"Category '{name}' already exists.");
+            throw new DomainException($"Key category '{name}' already exists.");
 
         var category = new KeyCategory(name);
 

@@ -23,14 +23,14 @@ public sealed class DeactivateKeyCategoryCommandHandler : IRequestHandler<Deacti
             .FirstOrDefaultAsync(c => c.Id == request.Id, cancellationToken);
 
         if (category is null)
-            throw new NotFoundException($"Category '{request.Id}' was not found.");
+            throw new NotFoundException($"Key category '{request.Id}' was not found.");
 
         // Business rule: a category with keys for sale cannot be deactivated
         var hasAvailableKeys = await _context.Keys
             .AnyAsync(k => k.KeyCategoryId == request.Id && k.IsActive && k.OwnerId == null, cancellationToken);
 
         if (hasAvailableKeys)
-            throw new DomainException($"Category '{category.Name}' has keys for sale and cannot be deactivated.");
+            throw new DomainException($"Key category '{category.Name}' has keys for sale and cannot be deactivated.");
 
         category.Deactivate();
 
