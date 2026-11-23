@@ -1,4 +1,5 @@
 ﻿using KeyPermit.Application.Common;
+using KeyPermit.Application.Common.Models;
 using Microsoft.AspNetCore.Authorization;
 using KeyPermit.Application.Keys.Commands;
 using KeyPermit.Application.Keys.Queries;
@@ -34,10 +35,14 @@ public sealed class KeysController : ControllerBase
 
     [HttpGet]
     [AllowAnonymous]
-    [ProducesResponseType<List<KeyDto>>(StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    [ProducesResponseType<PagedResult<KeyDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetAll(
+        int page = 1,
+        int pageSize = 10,
+        CancellationToken cancellationToken = default)
     {
-        var keys = await _sender.Send(new GetKeysQuery(), cancellationToken);
+        var keys = await _sender.Send(new GetKeysQuery(page, pageSize), cancellationToken);
 
         return Ok(keys);
     }
