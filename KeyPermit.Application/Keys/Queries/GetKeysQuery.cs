@@ -17,7 +17,10 @@ public sealed class GetKeysQueryHandler : IRequestHandler<GetKeysQuery, List<Key
 
     public async Task<List<KeyDto>> Handle(GetKeysQuery request, CancellationToken cancellationToken)
     {
+        // Only keys for sale: active and not sold
         return await _context.Keys
+            .AsNoTracking()
+            .Where(k => k.IsActive && k.OwnerId == null)
             .OrderBy(k => k.Name)
             .Select(k => new KeyDto(
                 k.Id,
@@ -27,9 +30,7 @@ public sealed class GetKeysQueryHandler : IRequestHandler<GetKeysQuery, List<Key
                 k.Price,
                 k.KeyCategory.Name,
                 k.KeyType.Name,
-                k.KeyPublisher.Name,
-                k.OwnerId != null, // IsSold is not a column, so it cannot be used in a query
-                k.IsActive))
+                k.KeyPublisher.Name))
             .ToListAsync(cancellationToken);
     }
 }

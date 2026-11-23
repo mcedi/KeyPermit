@@ -9,6 +9,4 @@ public record KeyDto(
     decimal Price,
     string CategoryName,
     string TypeName,
-    string PublisherName,
-    bool IsSold,
-    bool IsActive);
+    string PublisherName);
