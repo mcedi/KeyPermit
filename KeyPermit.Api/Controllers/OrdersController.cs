@@ -38,7 +38,7 @@ public sealed class OrdersController : ControllerBase
     [ProducesResponseType<List<OrderDto>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<IActionResult> GetMy(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetMyOrders(CancellationToken cancellationToken)
     {
         var orders = await _sender.Send(new GetMyOrdersQuery(), cancellationToken);
 
