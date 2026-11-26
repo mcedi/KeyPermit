@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="KeyPermit.Api/KeyPermit.Api.csproj" />
+  <Project Path="KeyPermit.Application.Tests/KeyPermit.Application.Tests.csproj" />
   <Project Path="KeyPermit.Application/KeyPermit.Application.csproj" />
   <Project Path="KeyPermit.Domain.Tests/KeyPermit.Domain.Tests.csproj" />
   <Project Path="KeyPermit.Domain/KeyPermit.Domain.csproj" />
