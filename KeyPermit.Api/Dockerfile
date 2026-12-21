@@ -14,6 +14,8 @@ RUN dotnet publish KeyPermit.Api/KeyPermit.Api.csproj -c Release -o /app/publish
 # Runtime stage: smaller image, only the published app
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
+
 COPY --from=build /app/publish .
 EXPOSE 8080
+USER $APP_UID
 ENTRYPOINT ["dotnet", "KeyPermit.Api.dll"]
