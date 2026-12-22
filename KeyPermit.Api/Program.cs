@@ -1,9 +1,11 @@
+using Microsoft.EntityFrameworkCore;
 using KeyPermit.Api.ExceptionHandling;
 using KeyPermit.Api.Services;
 using KeyPermit.Application;
 using KeyPermit.Application.Common.Interfaces;
 using KeyPermit.Infrastructure;
 using KeyPermit.Infrastructure.Identity;
+using KeyPermit.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
@@ -60,6 +62,9 @@ var app = builder.Build();
 // Create roles and the first admin on app startup (if they don't exist)
 using (var scope = app.Services.CreateScope())
 {
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
+
     await IdentitySeeder.SeedAsync(scope.ServiceProvider);
 }
 
